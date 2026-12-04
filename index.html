@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>國二健康教育｜毒品防制與情境拒絕實踐</title>
+  <style>
+    :root {
+      --bg-base: #1E293B;
+      --bg-deep: #0F172A;
+      --bg-card: #263449;
+      --bg-elevated: #334155;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --border-glow: rgba(16, 185, 129, 0.55);
+      --primary: #10B981;
+      --primary-hover: #059669;
+      --primary-soft: rgba(16, 185, 129, 0.16);
+      --danger: #EF4444;
+      --danger-hover: #DC2626;
+      --danger-soft: rgba(239, 68, 68, 0.16);
+      --warning: #F59E0B;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --tech-cyan: #38BDF8;
+      --tech-cyan-soft: rgba(56, 189, 248, 0.15);
+      --text-main: #F8FAFC;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+      --shadow-card: 0 10px 25px -5px rgba(15, 23, 42, 0.5);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 189, 248, 0.1) 0%, transparent 42%);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 16px 14px 48px;
+    }
+
+    h1, h2, h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text-main);
+    }
+
+    p {
+      margin: 0;
+      font-size: 16px;
+    }
+
+    button {
+      font-family: inherit;
+      font-size: 16px;
+      font-weight: 600;
+      min-height: 48px;
+      border: none;
+      border-radius: var(--radius-md);
+      cursor: pointer;
+      touch-action: manipulation;
+      transition: transform 0.15s ease, background-color 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 18px;
+      color: var(--text-main);
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button:focus-visible,
+    input:focus-visible {
+      outline: 3px solid var(--tech-cyan);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #06281E;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      color: #FFFFFF;
+    }
+
+    .btn-secondary {
+      background-color: var(--bg-elevated);
+      color: var(--text-main);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .btn-secondary:hover {
+      background-color: #475569;
+    }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+
+    .btn-danger:hover {
+      background-color: var(--danger-hover);
+    }
+
+    .btn-outline-primary {
+      background-color: var(--primary-soft);
+      color: #6EE7B7;
+      border: 1px solid var(--border-glow);
+    }
+
+    .btn-outline-primary:hover {
+      background-color: rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* Header & Shield Hero */
+    .hero-header {
+      background: linear-gradient(145deg, var(--bg-deep) 0%, var(--bg-card) 100%);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 14px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-header::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--primary), var(--tech-cyan), var(--primary));
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .shield-badge {
+      width: 52px;
+      height: 52px;
+      flex-shrink: 0;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(56, 189, 248, 0.18));
+      border: 1px solid var(--border-glow);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.25);
+    }
+
+    .hero-titles {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #6EE7B7;
+      background: var(--primary-soft);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-bottom: 4px;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+    }
+
+    .hero-subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    /* Classroom Timer Bar */
+    .utility-bar {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 6px 12px;
+      min-height: 48px;
+    }
+
+    .timer-display {
+      font-variant-numeric: tabular-nums;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--tech-cyan);
+      min-width: 58px;
+    }
+
+    .timer-display.urgent {
+      color: var(--danger);
+      animation: pulseWarn 1s infinite;
+    }
+
+    .timer-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-compact {
+      padding: 8px 14px;
+      font-size: 15px;
+      min-height: 48px;
+    }
+
+    /* Teacher Checklist Panel */
+    .checklist-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--warning);
+      border-radius: var(--radius-lg);
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.25s ease;
+    }
+
+    .checklist-panel.verified {
+      border-color: var(--primary);
+    }
+
+    .checklist-toggle {
+      width: 100%;
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text-main);
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-radius: 0;
+      text-align: left;
+    }
+
+    .checklist-toggle-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    #checklistChevron {
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 14px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .status-pill.unverified {
+      background: var(--danger-soft);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .status-pill.verified {
+      background: var(--primary-soft);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+    }
+
+    .checklist-body {
+      padding: 14px 16px 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: block;
+    }
+
+    .checklist-body.collapsed {
+      display: none;
+    }
+
+    .checklist-note {
+      font-size: 15px;
+      color: #FDE68A;
+      background: var(--warning-soft);
+      border-left: 4px solid var(--warning);
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 12px;
+    }
+
+    .checklist-panel.verified .checklist-note {
+      color: #A7F3D0;
+      background: var(--primary-soft);
+      border-left-color: var(--primary);
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      min-height: 48px;
+      padding: 10px 12px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+
+    .check-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--primary);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-subtle);
+      padding: 10px 8px;
+      font-size: 15px;
+      flex-direction: column;
+      gap: 4px;
+      min-height: 58px;
+      text-align: center;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.24), rgba(16, 185, 129, 0.1));
+      color: #FFFFFF;
+      border-color: var(--primary);
+      box-shadow: 0 0 14px rgba(16, 185, 129, 0.22);
+    }
+
+    .tab-badge {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .tab-btn.active .tab-badge {
+      color: #6EE7B7;
+    }
+
+    /* Main Module Card */
+    .module-section {
+      display: none;
+    }
+
+    .module-section.active {
+      display: block;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 18px 16px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    /* Progress Bar */
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg-deep);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      border: 1px solid var(--border-subtle);
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--tech-cyan));
+      transition: width 0.35s ease;
+      border-radius: 999px;
+    }
+
+    /* Quiz Module */
+    .quiz-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 15px;
+      color: var(--text-secondary);
+    }
+
+    .question-box {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      margin-bottom: 16px;
+    }
+
+    .question-label {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--tech-cyan);
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .tf-options {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .option-btn {
+      min-height: 56px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 17px;
+      padding: 12px 14px;
+      text-align: center;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--tech-cyan);
+      background: #3E4F66;
+    }
+
+    .option-btn.correct {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #6EE7B7;
+    }
+
+    .option-btn.wrong {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: #FCA5A5;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    .feedback-box {
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      border-left: 5px solid var(--primary);
+      background: var(--bg-deep);
+      animation: fadeSlideIn 0.2s ease;
+    }
+
+    .feedback-box.correct {
+      border-left-color: var(--primary);
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .feedback-box.wrong {
+      border-left-color: var(--danger);
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .feedback-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .feedback-box.correct .feedback-title {
+      color: #6EE7B7;
+    }
+
+    .feedback-box.wrong .feedback-title {
+      color: #FCA5A5;
+    }
+
+    /* Result Summary Card */
+    .result-hero {
+      text-align: center;
+      padding: 20px 14px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      margin-bottom: 16px;
+    }
+
+    .title-badge {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      color: #6EE7B7;
+      font-size: 18px;
+      font-weight: 700;
+      margin: 10px 0;
+    }
+
+    .score-big {
+      font-size: 38px;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+      margin: 6px 0;
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    /* Group Draw Module */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .num-input {
+      width: 100%;
+      min-height: 48px;
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      color: var(--text-main);
+      font-size: 18px;
+      font-weight: 700;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .stepper-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stepper-btn {
+      min-width: 48px;
+      min-height: 48px;
+      padding: 0;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      font-size: 20px;
+    }
+
+    .error-banner {
+      background: var(--danger-soft);
+      border: 1px solid var(--danger);
+      color: #FCA5A5;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    .wheel-stage {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 16px;
+      text-align: center;
+      margin: 16px 0;
+      position: relative;
+    }
+
+    .spinner-ring {
+      width: 150px;
+      height: 150px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 6px solid var(--bg-elevated);
+      border-top-color: var(--primary);
+      border-right-color: var(--tech-cyan);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle, rgba(16, 185, 129, 0.14), transparent 70%);
+      transition: border-color 0.3s ease;
+    }
+
+    .spinner-ring.spinning {
+      animation: spinRing 0.55s linear infinite;
+    }
+
+    .spinner-ring.done {
+      border-color: var(--primary);
+      box-shadow: 0 0 24px rgba(16, 185, 129, 0.35);
+    }
+
+    .spinner-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .spinner-ring.spinning .spinner-inner {
+      animation: counterSpin 0.55s linear infinite;
+    }
+
+    .drawn-seat-num {
+      font-size: 36px;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+
+    .drawn-seat-label {
+      font-size: 14px;
+      color: #6EE7B7;
+      font-weight: 700;
+    }
+
+    .groups-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .group-card {
+      background: var(--bg-deep);
+      border: 2px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .group-card.stage-selected {
+      border-color: var(--primary);
+      background: linear-gradient(160deg, rgba(16, 185, 129, 0.16), var(--bg-deep));
+      box-shadow: 0 0 18px rgba(16, 185, 129, 0.24);
+    }
+
+    .group-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .seat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .seat-chip {
+      background: var(--bg-elevated);
+      color: var(--text-main);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .seat-chip.spotlight {
+      background: var(--primary);
+      color: #06281E;
+      font-weight: 800;
+    }
+
+    .stage-banner {
+      background: var(--primary-soft);
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-top: 14px;
+    }
+
+    /* Scenario Module */
+    .skills-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .skill-pill {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-secondary);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .skill-pill.mastered {
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: #6EE7B7;
+    }
+
+    .scenario-scene {
+      background: linear-gradient(155deg, var(--bg-deep), #1A273D);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .scene-visual {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .scene-icon-box {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: var(--tech-cyan-soft);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .scenario-options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .scenario-choice-btn {
+      width: 100%;
+      justify-content: flex-start;
+      text-align: left;
+      background: var(--bg-elevated);
+      border: 2px solid var(--border-subtle);
+      padding: 12px 14px;
+      line-height: 1.5;
+      font-weight: 600;
+      align-items: flex-start;
+    }
+
+    .scenario-choice-btn:hover {
+      border-color: var(--primary);
+      background: #3B4C63;
+    }
+
+    .scenario-choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    .choice-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--bg-deep);
+      color: var(--tech-cyan);
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .story-outcome {
+      background: var(--bg-deep);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 16px;
+      animation: popIn 0.3s ease;
+    }
+
+    .safety-meter-wrap {
+      margin: 12px 0;
+    }
+
+    .safety-bar-track {
+      height: 14px;
+      background: var(--bg-elevated);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .safety-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--warning), var(--primary));
+      border-radius: 999px;
+      transition: width 0.5s ease;
+    }
+
+    .pros-cons-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pc-box {
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      font-size: 15px;
+    }
+
+    .pc-box.pros {
+      background: var(--primary-soft);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .pc-box.cons {
+      background: var(--warning-soft);
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+
+    .summary-item {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    .app-footer {
+      text-align: center;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-top: 20px;
+      padding: 12px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Mobile Single-Column Enforcement (375px & below 600px) */
+    @media (max-width: 600px) {
+      .app-container {
+        padding: 12px 12px 40px;
+      }
+
+      .nav-tabs {
+        grid-template-columns: 1fr;
+      }
+
+      .tab-btn {
+        flex-direction: row;
+        justify-content: space-between;
+        min-height: 48px;
+        padding: 10px 14px;
+      }
+
+      .tf-options,
+      .action-row,
+      .form-grid,
+      .groups-grid,
+      .pros-cons-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .utility-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .timer-box {
+        justify-content: space-between;
+      }
+
+      .timer-actions {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @keyframes spinRing {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes counterSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(-360deg); }
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.96); }
+      100% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes pulseWarn {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Hero Header with Inline Tech Shield SVG -->
+    <header class="hero-header">
+      <div class="hero-top">
+        <div class="shield-badge" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 3L5 8.5V17.5C5 25.5 10.5 31.8 18 34C25.5 31.8 31 25.5 31 17.5V8.5L18 3Z" fill="#0F172A" stroke="#10B981" stroke-width="2.4"/>
+            <path d="M18 7.5L9 11.4V17.5C9 23.2 12.8 27.9 18 29.8C23.2 27.9 27 23.2 27 17.5V11.4L18 7.5Z" fill="rgba(16,185,129,0.18)" stroke="#38BDF8" stroke-width="1.4"/>
+            <path d="M13.5 18.2L16.7 21.4L23 14.8" stroke="#10B981" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="hero-titles">
+          <span class="hero-tag">國二健康教育｜防護盾牌行動基地</span>
+          <h1>毒品防制與情境拒絕實踐</h1>
+          <p class="hero-subtitle">課中 15 分鐘隨堂練習・不蒐集任何個人資料</p>
+        </div>
+      </div>
+
+      <!-- 15-Minute Classroom Timer -->
+      <div class="utility-bar">
+        <div class="timer-box" aria-label="課堂 15 分鐘計時器">
+          <span>⏱️ 課堂計時</span>
+          <span id="timerDisplay" class="timer-display">15:00</span>
+        </div>
+        <div class="timer-actions">
+          <button type="button" id="timerToggleBtn" class="btn-outline-primary btn-compact">▶ 開始計時</button>
+          <button type="button" id="timerResetBtn" class="btn-secondary btn-compact">↺ 重設 15:00</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Teacher Pre-Class Verification Checklist -->
+    <section id="teacherChecklistPanel" class="checklist-panel" aria-labelledby="checklistHeading">
+      <button type="button" id="checklistToggleBtn" class="checklist-toggle" aria-expanded="true">
+        <span class="checklist-toggle-left">
+          <strong id="checklistHeading">👩‍🏫 教師課前核對清單</strong>
+          <span id="verificationBadge" class="status-pill unverified">⚠️ 未核對練習</span>
+        </span>
+        <span id="checklistChevron" aria-hidden="true">▲ 收合</span>
+      </button>
+      <div id="checklistBody" class="checklist-body">
+        <div id="checklistNote" class="checklist-note">
+          ⚠️ 系統提示：<strong>核對後才計分</strong>。於教師完成以下兩項核對前，測驗僅標註為「未核對練習」；勾選確認後立即啟用正式計分與稱號頒發。
+        </div>
+        <label class="check-item">
+          <input type="checkbox" id="chkLaw" class="teacher-check">
+          <span>毒品級別與法律處罰最新條文規範是否完全符合現行法規。</span>
+        </label>
+        <label class="check-item">
+          <input type="checkbox" id="chkCamo" class="teacher-check">
+          <span>新興毒品偽裝型態案例是否符合近期防毒宣導重點（如依托咪酯「喪屍煙彈」）。</span>
+        </label>
+      </div>
+    </section>
+
+    <!-- 3-Module Navigation -->
+    <nav class="nav-tabs" aria-label="互動功能導覽">
+      <button type="button" class="tab-btn active" data-tab="quiz" id="tabBtnQuiz">
+        <span>🛡️ 1. 即時測驗</span>
+        <span class="tab-badge" id="tabBadgeQuiz">5 題迷思挑戰</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="draw" id="tabBtnDraw">
+        <span>🎲 2. 分組抽籤</span>
+        <span class="tab-badge" id="tabBadgeDraw">座號隨機分組</span>
+      </button>
+      <button type="button" class="tab-btn" data-tab="scenario" id="tabBtnScenario">
+        <span>🎭 3. 情境選擇</span>
+        <span class="tab-badge" id="tabBadgeScenario">拒毒五招實戰</span>
+      </button>
+    </nav>
+
+    <!-- MODULE 1: 即時測驗 -->
+    <section id="module-quiz" class="module-section active" aria-labelledby="quizHeading">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="quizHeading">🛡️ 即時測驗：毒品迷思與法規認知</h2>
+          <span id="quizScoreStatus" class="status-pill unverified">未核對練習（核對後才計分）</span>
+        </div>
+
+        <div id="quizPlayView">
+          <div class="progress-track" aria-hidden="true">
+            <div id="quizProgressBar" class="progress-fill" style="width: 20%;"></div>
+          </div>
+
+          <div class="quiz-meta">
+            <span id="quizCounter">第 1 / 5 題</span>
+            <span id="quizLiveStats">目前練習答對：0 題</span>
+          </div>
+
+          <div class="question-box">
+            <div class="question-label" id="quizQuestionTag">題目 1｜迷思辨識</div>
+            <p class="question-text" id="quizQuestionText"></p>
+          </div>
+
+          <div class="tf-options">
+            <button type="button" class="option-btn" id="btnTrue" data-answer="O">⭕ 正確（O）</button>
+            <button type="button" class="option-btn" id="btnFalse" data-answer="X">❌ 錯誤（X）</button>
+          </div>
+
+          <div id="quizFeedback" class="feedback-box hidden" role="status" aria-live="polite">
+            <div class="feedback-title" id="quizFeedbackTitle"></div>
+            <p id="quizFeedbackExplain"></p>
+          </div>
+
+          <button type="button" id="quizNextBtn" class="btn-primary btn-full hidden">下一題 ➡️</button>
+        </div>
+
+        <div id="quizResultView" class="hidden">
+          <div class="result-hero">
+            <div id="quizResultVerificationMsg"></div>
+            <div id="quizOfficialScoreArea"></div>
+            <p id="quizGoalNote" style="color: var(--text-secondary); margin-top: 8px;"></p>
+          </div>
+
+          <div id="quizReviewList"></div>
+
+          <div class="action-row">
+            <button type="button" id="quizRetryBtn" class="btn-secondary">🔄 再試一次</button>
+            <button type="button" id="quizToDrawBtn" class="btn-primary">➡️ 前往分組抽籤</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: 分組抽籤 -->
+    <section id="module-draw" class="module-section" aria-labelledby="drawHeading">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="drawHeading">🎲 分組抽籤：座號隨機配對</h2>
+          <span class="status-pill verified" style="background: var(--tech-cyan-soft); color: #7DD3FC; border-color: rgba(56,189,248,0.45);">僅使用座號・零個資</span>
+        </div>
+
+        <div class="form-grid">
+          <div class="field-group">
+            <label for="seatStart" class="field-label">起始座號</label>
+            <input type="number" id="seatStart" class="num-input" value="1" min="1" max="99">
+          </div>
+          <div class="field-group">
+            <label for="seatEnd" class="field-label">結束座號</label>
+            <input type="number" id="seatEnd" class="num-input" value="30" min="1" max="99">
+          </div>
+          <div class="field-group">
+            <label for="groupCount" class="field-label">分組數量</label>
+            <div class="stepper-wrap">
+              <button type="button" id="groupMinusBtn" class="stepper-btn" aria-label="減少組數">−</button>
+              <input type="number" id="groupCount" class="num-input" value="6" min="2" max="12">
+              <button type="button" id="groupPlusBtn" class="stepper-btn" aria-label="增加組數">＋</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="drawErrorBox" class="error-banner hidden" role="alert"></div>
+
+        <button type="button" id="startDrawBtn" class="btn-primary btn-full">🎲 開始抽籤（3 秒滾動揭曉）</button>
+
+        <div id="wheelStage" class="wheel-stage hidden" aria-live="polite">
+          <div id="spinnerRing" class="spinner-ring">
+            <div class="spinner-inner">
+              <span id="drawnSeatNum" class="drawn-seat-num">--</span>
+              <span id="drawnSeatLabel" class="drawn-seat-label">準備中</span>
+            </div>
+          </div>
+          <p id="drawStatusText" style="font-weight: 700; color: var(--text-main);"></p>
+        </div>
+
+        <div id="drawResultsArea" class="hidden">
+          <div id="stageAssignmentBanner" class="stage-banner hidden"></div>
+
+          <div class="action-row" style="margin-bottom: 12px;">
+            <button type="button" id="redrawBtn" class="btn-secondary">🔄 重新抽籤</button>
+            <button type="button" id="randomStageBtn" class="btn-outline-primary">🎤 隨機指定上台組別</button>
+          </div>
+
+          <div id="groupsGrid" class="groups-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3: 情境選擇 -->
+    <section id="module-scenario" class="module-section" aria-labelledby="scenarioHeading">
+      <div class="card">
+        <div class="card-header">
+          <h2 id="scenarioHeading">🎭 情境選擇：拒毒五招實踐演練</h2>
+          <span id="scenarioCounterBadge" class="status-pill verified" style="background: var(--tech-cyan-soft); color: #7DD3FC; border-color: rgba(56,189,248,0.45);">情境 1 / 3</span>
+        </div>
+
+        <div id="scenarioStageGroupNotice" class="stage-banner hidden" style="margin-top: 0; margin-bottom: 14px;"></div>
+
+        <!-- 拒毒五招掌握條 -->
+        <div class="skills-strip" id="fiveSkillsStrip" aria-label="拒毒五招清單"></div>
+
+        <div id="scenarioPlayView">
+          <div class="scenario-scene">
+            <div class="scene-visual">
+              <div class="scene-icon-box" id="scenarioIcon">🎤</div>
+              <div>
+                <div class="question-label" id="scenarioLocation">KTV 聚會現場</div>
+                <h3 id="scenarioTitle" style="font-size: 18px;"></h3>
+              </div>
+            </div>
+            <p id="scenarioStory"></p>
+          </div>
+
+          <p style="font-weight: 700; margin-bottom: 10px; color: var(--tech-cyan);">👇 請選擇你的拒毒回應行動：</p>
+          <div id="scenarioOptions" class="scenario-options"></div>
+
+          <div id="scenarioOutcome" class="story-outcome hidden" aria-live="polite">
+            <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+              <span id="outcomeStrategyBadge" class="status-pill verified"></span>
+              <span id="outcomeSafetyText" style="font-weight: 800; color: #6EE7B7;"></span>
+            </div>
+
+            <p id="outcomeStoryText" style="margin-bottom: 10px;"></p>
+
+            <div class="safety-meter-wrap">
+              <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--text-secondary);">
+                <span>🛡️ 防護安全指數</span>
+                <span id="safetyPercentLabel">0%</span>
+              </div>
+              <div class="safety-bar-track">
+                <div id="safetyBarFill" class="safety-bar-fill" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div class="pros-cons-grid">
+              <div class="pc-box pros">
+                <strong>👍 招式優點</strong>
+                <p id="outcomePros" style="margin-top: 4px; font-size: 15px;"></p>
+              </div>
+              <div class="pc-box cons">
+                <strong>⚠️ 提醒與應變</strong>
+                <p id="outcomeCons" style="margin-top: 4px; font-size: 15px;"></p>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="tryOtherOptionBtn" class="btn-secondary">🔄 比較其他招式</button>
+              <button type="button" id="nextScenarioBtn" class="btn-primary">➡️ 下一個情境</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="scenarioSummaryView" class="hidden">
+          <div class="result-hero">
+            <p style="color: var(--text-secondary);">你的專屬拒毒實踐風格分析</p>
+            <div id="styleTitleBadge" class="title-badge"></div>
+            <p id="styleDescription"></p>
+            <p id="avgSafetySummary" style="margin-top: 10px; font-weight: 700; color: #6EE7B7;"></p>
+          </div>
+
+          <h3 style="font-size: 18px; margin-bottom: 10px;">📋 情境練習檢討總結卡片</h3>
+          <div id="scenarioSummaryList"></div>
+
+          <div class="action-row">
+            <button type="button" id="restartScenarioBtn" class="btn-secondary">🔄 重新演練情境</button>
+            <button type="button" id="backToHomeBtn" class="btn-primary">🏠 回到即時測驗</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="app-footer">
+      國二健康教育｜毒品防制與情境拒絕實踐（單機離線可用・零外部相依・不上傳任何學生資料）
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* ========================
+         1. 核心教材資料（含虛構情境，無個資）
+      ======================== */
+      const QUIZ_QUESTIONS = [
+        {
+          id: 1,
+          tag: "題目 1｜新興毒品與電子煙迷思",
+          text: "「電子煙只含蒸氣，不會成癮也不含毒品成分？」",
+          answer: "X",
+          explain: "錯誤（X）！新興毒品常將「依托咪酯」（俗稱喪屍煙彈）等成分或高濃度尼古丁混入電子煙油，外觀幾乎無法辨識，吸食會造成嚴重昏迷、抽搐與成癮危害。"
+        },
+        {
+          id: 2,
+          tag: "題目 2｜偽裝型態辨識",
+          text: "「包裝成軟糖、咖啡包的外表可能是新興毒品？」",
+          answer: "O",
+          explain: "正確（O）！不法分子常把新興毒品偽裝成軟糖、毒咖啡包、跳跳糖、奶茶包或果凍等日常零食飲料，降低青少年警覺心，絕不可隨意食用來路不明的食品。"
+        },
+        {
+          id: 3,
+          tag: "題目 3｜試吃一次迷思",
+          text: "「朋友請客試吃毒品只吃一次不會違法也不會成癮？」",
+          answer: "X",
+          explain: "錯誤（X）！施用毒品無論次數皆屬違法行為，且許多新興毒品成分混雜、劑量不明，只要嘗試一次就可能導致急性中毒或強烈心理依賴。"
+        },
+        {
+          id: 4,
+          tag: "題目 4｜法規認知",
+          text: "「持有或吸食第三級毒品仍須接受毒品危害防制講習與罰鍰？」",
+          answer: "O",
+          explain: "正確（O）！依《毒品危害防制條例》，無正當理由持有或施用第三、四級毒品者，仍須處以罰鍰並強制參加毒品危害防制講習。（請配合教師核對最新條文規範）"
+        },
+        {
+          id: 5,
+          tag: "題目 5｜同儕強迫應對",
+          text: "「遇到朋友強迫吸食時，最佳作法是先假裝收下帶回家再丟掉？」",
+          answer: "X",
+          explain: "錯誤（X）！收下毒品即可能涉及「持有」風險，且會讓對方誤以為你願意妥協。應當場堅定拒絕或找藉口迅速遠離現場，並向信任的師長或家長求助。"
+        }
+      ];
+
+      const FIVE_SKILLS = [
+        { name: "直接拒絕", icon: "✋" },
+        { name: "遠離現場", icon: "🏃" },
+        { name: "轉移話題", icon: "💬" },
+        { name: "自我解嘲", icon: "😄" },
+        { name: "反客為主", icon: "🔄" }
+      ];
+
+      const SCENARIOS = [
+        {
+          id: 1,
+          icon: "🎤",
+          location: "情境一｜KTV 聚會包廂",
+          title: "怪異包裝的跳跳糖誘惑",
+          story: "KTV 聚會中，朋友拿出一包包裝怪異、沒有完整中文標示的跳跳糖邀請你嘗試：「大家都在玩，試一包沒關係啦！」",
+          options: [
+            {
+              key: "A",
+              strategy: "直接拒絕",
+              text: "直接說「我不吃這個，謝謝！」",
+              safety: 95,
+              storyResult: "你眼神堅定、語氣平穩地說出底線。朋友愣了一下，發現你態度非常明確，只好摸摸鼻子把包裝收回去，沒再繼續逼你。",
+              pros: "立場最清晰，不給對方討價還價的空間，有效展現自我保護原則。",
+              cons: "現場氣氛可能短暫安靜；若對方仍不罷休，須立刻接續「遠離現場」。"
+            },
+            {
+              key: "B",
+              strategy: "遠離現場",
+              text: "「我突然肚子痛要去洗手間」並離開",
+              safety: 92,
+              storyResult: "你立刻起身離開高風險包廂，到走廊或大廳喘口氣，同時傳訊息請家人來接送或找其他可靠同學會合，成功避開誘惑。",
+              pros: "最快脫離同儕壓力與危險物質現場，對安全防護極為有效。",
+              cons: "離開後要避免獨自逗留暗處，記得徹底離開聚會或通知信任的大人。"
+            },
+            {
+              key: "C",
+              strategy: "轉移話題",
+              text: "「這哪有什麼，我們來點歌唱歌啦！」",
+              safety: 82,
+              storyResult: "你順手拿起點歌遙控器把話題拉回唱歌，其他同學跟著附和起鬨點新歌，成功把原本緊張的試吃邀約稀釋掉。",
+              pros: "保留同儕情面、自然化解尷尬氣氛，把現場注意力導回健康娛樂。",
+              cons: "若對方散場後又單獨拿出來勸誘，仍需果斷改採「直接拒絕」。"
+            }
+          ]
+        },
+        {
+          id: 2,
+          icon: "💨",
+          location: "情境二｜放學後街角",
+          title: "不明電子煙「喪屍煙彈」誘惑",
+          story: "放學走過巷口時，認識的學長拿出一支電子煙邀你試抽：「這是新出的超放鬆口味，吸一口壓力全消，不會被發現啦！」",
+          options: [
+            {
+              key: "A",
+              strategy: "自我解嘲",
+              text: "笑著自嘲：「我氣管超弱的，吸一口等下咳到像阿公，還是免了！」",
+              safety: 86,
+              storyResult: "你拿自己身體開了個無傷大雅的小玩笑，對方覺得再勸也沒趣，笑笑說聲算了就轉頭走開，你順利全身而退。",
+              pros: "用幽默降低對立感，不批評對方就能輕鬆抽身，適合顧及場面時使用。",
+              cons: "若對方仍說「試一小口不會咳」，務必立刻補上直接拒絕並離開。"
+            },
+            {
+              key: "B",
+              strategy: "反客為主",
+              text: "「最近新聞都在報依托咪酯『喪屍煙彈』超可怕，走啦我請你喝麥茶！」",
+              safety: 91,
+              storyResult: "你主動掌握對話主導權，順勢提醒新興毒品風險並把學長拉離陰暗巷口，改往人多的便利商店方向移動。",
+              pros: "不僅保護自己，還有機會提醒同儕遠離致命毒害，展現正向影響力。",
+              cons: "語氣要自然友善，避免像在說教而引發對方防衛心或情緒衝突。"
+            },
+            {
+              key: "C",
+              strategy: "遠離現場",
+              text: "看手錶說：「慘了，我媽在前面路口等我，先閃囉！」並快步離去",
+              safety: 94,
+              storyResult: "你抬出家人接送的理由毫不猶豫加快腳步走向明亮大馬路，迅速拉開安全距離，完全不給對方二次推銷的機會。",
+              pros: "藉口真實自然、撤離速度最快，安全防護指數極高。",
+              cons: "建議走人多且燈光明亮路線返家，並留意是否有不明人士重複攔阻。"
+            }
+          ]
+        },
+        {
+          id: 3,
+          icon: "☕",
+          location: "情境三｜好友生日派對",
+          title: "來路不明的能量咖啡包",
+          story: "週末參加同學家的小型派對，有人神秘兮兮遞給你一包沒看過的彩色即溶咖啡包：「喝這個打遊戲反應超快，算我請客！」",
+          options: [
+            {
+              key: "A",
+              strategy: "直接拒絕",
+              text: "堅定擺手拒絕：「來路不明的飲品我不喝，我有自己的原則，謝謝。」",
+              safety: 96,
+              storyResult: "你明確指出安全原則並謝絕，現場其他同學聽到後也跟著提高警覺，沒人再去碰那包可疑咖啡包。",
+              pros: "直接阻斷誤食毒咖啡包的可能，也能在群體中建立正確示範。",
+              cons: "同時記得保管好自己原本的飲料杯，離開座位再回來就不要繼續喝。"
+            },
+            {
+              key: "B",
+              strategy: "自我解嘲",
+              text: "拍肚子笑說：「我喝咖啡會心悸變熊貓眼，等下回家被媽媽唸爆！」",
+              safety: 85,
+              storyResult: "你把焦點放在自己容易心悸與怕被家長唸的糗事上，大家哈哈一笑就各自拿冰箱裡的罐裝汽水去了。",
+              pros: "理由生活化又具說服力，能溫和推辭不熟悉的食物與飲料。",
+              cons: "若感覺派對現場已有其他可疑煙味或粉末，應盡快找理由提前離席。"
+            },
+            {
+              key: "C",
+              strategy: "反客為主",
+              text: "「別喝沒標示的啦！那邊剛送來熱騰騰的披薩跟汽水，走，我幫大家分！」",
+              safety: 90,
+              storyResult: "你反過來號召大家一起去吃看得到原包裝的安全食物，把原本神神秘秘的小圈圈注意力成功導回正常派對。",
+              pros: "主動引導團體走向安全選擇，降低整個派對接觸偽裝毒品的風險。",
+              cons: "若仍有人私下堅持使用不明物質，請立即聯絡家長或可信賴的大人協助離開。"
+            }
+          ]
+        }
+      ];
+
+      /* ========================
+         2. 狀態管理
+      ======================== */
+      const state = {
+        activeTab: "quiz",
+        timerSeconds: 15 * 60,
+        timerRunning: false,
+        timerInterval: null,
+        teacherVerified: false,
+        checklistOpen: true,
+        // Quiz state
+        quizIndex: 0,
+        quizAnswers: [], // { id, chosen, correct, isRight }
+        quizAnsweredCurrent: false,
+        quizDone: false,
+        // Draw state
+        drawing: false,
+        drawTimer: null,
+        groups: [],
+        spotlightSeat: null,
+        spotlightGroupIndex: null,
+        stageGroupIndex: null,
+        // Scenario state
+        scenarioIndex: 0,
+        scenarioChoices: {}, // scenarioIndex -> option object
+        scenarioDone: false,
+        practicedSkills: new Set()
+      };
+
+      /* ========================
+         3. DOM 元素參照
+      ======================== */
+      const el = {
+        timerDisplay: document.getElementById("timerDisplay"),
+        timerToggleBtn: document.getElementById("timerToggleBtn"),
+        timerResetBtn: document.getElementById("timerResetBtn"),
+        teacherChecklistPanel: document.getElementById("teacherChecklistPanel"),
+        checklistToggleBtn: document.getElementById("checklistToggleBtn"),
+        checklistBody: document.getElementById("checklistBody"),
+        checklistChevron: document.getElementById("checklistChevron"),
+        verificationBadge: document.getElementById("verificationBadge"),
+        checklistNote: document.getElementById("checklistNote"),
+        chkLaw: document.getElementById("chkLaw"),
+        chkCamo: document.getElementById("chkCamo"),
+        tabBtns: document.querySelectorAll(".tab-btn"),
+        tabBadgeQuiz: document.getElementById("tabBadgeQuiz"),
+        tabBadgeDraw: document.getElementById("tabBadgeDraw"),
+        tabBadgeScenario: document.getElementById("tabBadgeScenario"),
+        modules: {
+          quiz: document.getElementById("module-quiz"),
+          draw: document.getElementById("module-draw"),
+          scenario: document.getElementById("module-scenario")
+        },
+        // Quiz
+        quizScoreStatus: document.getElementById("quizScoreStatus"),
+        quizPlayView: document.getElementById("quizPlayView"),
+        quizResultView: document.getElementById("quizResultView"),
+        quizProgressBar: document.getElementById("quizProgressBar"),
+        quizCounter: document.getElementById("quizCounter"),
+        quizLiveStats: document.getElementById("quizLiveStats"),
+        quizQuestionTag: document.getElementById("quizQuestionTag"),
+        quizQuestionText: document.getElementById("quizQuestionText"),
+        btnTrue: document.getElementById("btnTrue"),
+        btnFalse: document.getElementById("btnFalse"),
+        quizFeedback: document.getElementById("quizFeedback"),
+        quizFeedbackTitle: document.getElementById("quizFeedbackTitle"),
+        quizFeedbackExplain: document.getElementById("quizFeedbackExplain"),
+        quizNextBtn: document.getElementById("quizNextBtn"),
+        quizResultVerificationMsg: document.getElementById("quizResultVerificationMsg"),
+        quizOfficialScoreArea: document.getElementById("quizOfficialScoreArea"),
+        quizGoalNote: document.getElementById("quizGoalNote"),
+        quizReviewList: document.getElementById("quizReviewList"),
+        quizRetryBtn: document.getElementById("quizRetryBtn"),
+        quizToDrawBtn: document.getElementById("quizToDrawBtn"),
+        // Draw
+        seatStart: document.getElementById("seatStart"),
+        seatEnd: document.getElementById("seatEnd"),
+        groupCount: document.getElementById("groupCount"),
+        groupMinusBtn: document.getElementById("groupMinusBtn"),
+        groupPlusBtn: document.getElementById("groupPlusBtn"),
+        drawErrorBox: document.getElementById("drawErrorBox"),
+        startDrawBtn: document.getElementById("startDrawBtn"),
+        wheelStage: document.getElementById("wheelStage"),
+        spinnerRing: document.getElementById("spinnerRing"),
+        drawnSeatNum: document.getElementById("drawnSeatNum"),
+        drawnSeatLabel: document.getElementById("drawnSeatLabel"),
+        drawStatusText: document.getElementById("drawStatusText"),
+        drawResultsArea: document.getElementById("drawResultsArea"),
+        stageAssignmentBanner: document.getElementById("stageAssignmentBanner"),
+        redrawBtn: document.getElementById("redrawBtn"),
+        randomStageBtn: document.getElementById("randomStageBtn"),
+        groupsGrid: document.getElementById("groupsGrid"),
+        // Scenario
+        scenarioCounterBadge: document.getElementById("scenarioCounterBadge"),
+        scenarioStageGroupNotice: document.getElementById("scenarioStageGroupNotice"),
+        fiveSkillsStrip: document.getElementById("fiveSkillsStrip"),
+        scenarioPlayView: document.getElementById("scenarioPlayView"),
+        scenarioSummaryView: document.getElementById("scenarioSummaryView"),
+        scenarioIcon: document.getElementById("scenarioIcon"),
+        scenarioLocation: document.getElementById("scenarioLocation"),
+        scenarioTitle: document.getElementById("scenarioTitle"),
+        scenarioStory: document.getElementById("scenarioStory"),
+        scenarioOptions: document.getElementById("scenarioOptions"),
+        scenarioOutcome: document.getElementById("scenarioOutcome"),
+        outcomeStrategyBadge: document.getElementById("outcomeStrategyBadge"),
+        outcomeSafetyText: document.getElementById("outcomeSafetyText"),
+        outcomeStoryText: document.getElementById("outcomeStoryText"),
+        safetyPercentLabel: document.getElementById("safetyPercentLabel"),
+        safetyBarFill: document.getElementById("safetyBarFill"),
+        outcomePros: document.getElementById("outcomePros"),
+        outcomeCons: document.getElementById("outcomeCons"),
+        tryOtherOptionBtn: document.getElementById("tryOtherOptionBtn"),
+        nextScenarioBtn: document.getElementById("nextScenarioBtn"),
+        styleTitleBadge: document.getElementById("styleTitleBadge"),
+        styleDescription: document.getElementById("styleDescription"),
+        avgSafetySummary: document.getElementById("avgSafetySummary"),
+        scenarioSummaryList: document.getElementById("scenarioSummaryList"),
+        restartScenarioBtn: document.getElementById("restartScenarioBtn"),
+        backToHomeBtn: document.getElementById("backToHomeBtn")
+      };
+
+      /* ========================
+         4. 課堂 15 分鐘計時器
+      ======================== */
+      function renderTimer() {
+        const mins = Math.floor(state.timerSeconds / 60);
+        const secs = state.timerSeconds % 60;
+        el.timerDisplay.textContent = String(mins).padStart(2, "0") + ":" + String(secs).padStart(2, "0");
+        el.timerDisplay.classList.toggle("urgent", state.timerSeconds <= 60 && state.timerSeconds > 0);
+        if (state.timerSeconds === 0) {
+          el.timerDisplay.textContent = "時間到";
+        }
+      }
+
+      el.timerToggleBtn.addEventListener("click", function () {
+        if (state.timerRunning) {
+          clearInterval(state.timerInterval);
+          state.timerRunning = false;
+          el.timerToggleBtn.textContent = "▶ 繼續計時";
+        } else {
+          if (state.timerSeconds <= 0) {
+            state.timerSeconds = 15 * 60;
+          }
+          state.timerRunning = true;
+          el.timerToggleBtn.textContent = "⏸ 暫停計時";
+          state.timerInterval = setInterval(function () {
+            if (state.timerSeconds > 0) {
+              state.timerSeconds -= 1;
+              renderTimer();
+            } else {
+              clearInterval(state.timerInterval);
+              state.timerRunning = false;
+              el.timerToggleBtn.textContent = "▶ 重新計時";
+            }
+          }, 1000);
+        }
+      });
+
+      el.timerResetBtn.addEventListener("click", function () {
+        clearInterval(state.timerInterval);
+        state.timerRunning = false;
+        state.timerSeconds = 15 * 60;
+        el.timerToggleBtn.textContent = "▶ 開始計時";
+        renderTimer();
+      });
+
+      /* ========================
+         5. 教師課前核對清單
+      ======================== */
+      function updateVerificationState() {
+        state.teacherVerified = el.chkLaw.checked && el.chkCamo.checked;
+        el.teacherChecklistPanel.classList.toggle("verified", state.teacherVerified);
+
+        if (state.teacherVerified) {
+          el.verificationBadge.className = "status-pill verified";
+          el.verificationBadge.textContent = "✅ 已核對・正式計分";
+          el.checklistNote.innerHTML = "✅ <strong>教師已完成課前核對！</strong>目前為正式計分模式，學生測驗完成後將自動計算總分並頒發防毒稱號。";
+        } else {
+          el.verificationBadge.className = "status-pill unverified";
+          el.verificationBadge.textContent = "⚠️ 未核對練習";
+          el.checklistNote.innerHTML = "⚠️ 系統提示：<strong>核對後才計分</strong>。於教師完成以下兩項核對前，測驗僅標註為「未核對練習」；勾選確認後立即啟用正式計分與稱號頒發。";
+        }
+
+        renderQuizStatusPill();
+        if (state.quizDone) {
+          renderQuizResult();
+        }
+      }
+
+      el.checklistToggleBtn.addEventListener("click", function () {
+        state.checklistOpen = !state.checklistOpen;
+        el.checklistBody.classList.toggle("collapsed", !state.checklistOpen);
+        el.checklistToggleBtn.setAttribute("aria-expanded", String(state.checklistOpen));
+        el.checklistChevron.textContent = state.checklistOpen ? "▲ 收合" : "▼ 展開核對";
+      });
+
+      el.chkLaw.addEventListener("change", updateVerificationState);
+      el.chkCamo.addEventListener("change", updateVerificationState);
+
+      /* ========================
+         6. 分頁切換
+      ======================== */
+      function switchTab(tabName) {
+        state.activeTab = tabName;
+        el.tabBtns.forEach(function (btn) {
+          btn.classList.toggle("active", btn.dataset.tab === tabName);
+        });
+        Object.keys(el.modules).forEach(function (key) {
+          el.modules[key].classList.toggle("active", key === tabName);
+        });
+        if (tabName === "scenario") {
+          renderStageGroupInScenario();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      el.tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          switchTab(btn.dataset.tab);
+        });
+      });
+
+      /* ========================
+         7. 互動一：即時測驗
+      ======================== */
+      function renderQuizStatusPill() {
+        const rightCount = state.quizAnswers.filter(function (a) { return a.isRight; }).length;
+        if (state.teacherVerified) {
+          el.quizScoreStatus.className = "status-pill verified";
+          el.quizScoreStatus.textContent = "正式計分：" + (rightCount * 20) + " 分";
+          el.quizLiveStats.textContent = "目前正式得分：" + (rightCount * 20) + " 分（答對 " + rightCount + " 題）";
+        } else {
+          el.quizScoreStatus.className = "status-pill unverified";
+          el.quizScoreStatus.textContent = "未核對練習（核對後才計分）";
+          el.quizLiveStats.textContent = "未核對練習・已答對 " + rightCount + " 題（核對後才計分）";
+        }
+      }
+
+      function renderQuizQuestion() {
+        const q = QUIZ_QUESTIONS[state.quizIndex];
+        state.quizAnsweredCurrent = false;
+
+        el.quizPlayView.classList.remove("hidden");
+        el.quizResultView.classList.add("hidden");
+
+        el.quizProgressBar.style.width = ((state.quizIndex + 1) / QUIZ_QUESTIONS.length * 100) + "%";
+        el.quizCounter.textContent = "第 " + (state.quizIndex + 1) + " / " + QUIZ_QUESTIONS.length + " 題";
+        el.quizQuestionTag.textContent = q.tag;
+        el.quizQuestionText.textContent = q.text;
+
+        [el.btnTrue, el.btnFalse].forEach(function (btn) {
+          btn.disabled = false;
+          btn.classList.remove("correct", "wrong");
+        });
+
+        el.quizFeedback.classList.add("hidden");
+        el.quizFeedback.classList.remove("correct", "wrong");
+        el.quizNextBtn.classList.add("hidden");
+
+        renderQuizStatusPill();
+      }
+
+      function handleQuizAnswer(chosen) {
+        if (state.quizAnsweredCurrent) return;
+        state.quizAnsweredCurrent = true;
+
+        const q = QUIZ_QUESTIONS[state.quizIndex];
+        const isRight = chosen === q.answer;
+        state.quizAnswers.push({
+          id: q.id,
+          question: q.text,
+          chosen: chosen,
+          correct: q.answer,
+          isRight: isRight,
+          explain: q.explain
+        });
+
+        el.btnTrue.disabled = true;
+        el.btnFalse.disabled = true;
+
+        const chosenBtn = chosen === "O" ? el.btnTrue : el.btnFalse;
+        const correctBtn = q.answer === "O" ? el.btnTrue : el.btnFalse;
+
+        if (isRight) {
+          chosenBtn.classList.add("correct");
+          el.quizFeedback.className = "feedback-box correct";
+          el.quizFeedbackTitle.textContent = "✅ 正確！觀念很棒！";
+        } else {
+          chosenBtn.classList.add("wrong");
+          correctBtn.classList.add("correct");
+          el.quizFeedback.className = "feedback-box wrong";
+          el.quizFeedbackTitle.textContent = "❌ 錯誤！正確答案是「" + (q.answer === "O" ? "正確 O" : "錯誤 X") + "」";
+        }
+
+        el.quizFeedbackExplain.textContent = q.explain;
+        el.quizFeedback.classList.remove("hidden");
+
+        el.quizNextBtn.textContent = state.quizIndex === QUIZ_QUESTIONS.length - 1
+          ? "📊 查看測驗結果"
+          : "下一題 ➡️";
+        el.quizNextBtn.classList.remove("hidden");
+
+        renderQuizStatusPill();
+      }
+
+      function renderQuizResult() {
+        state.quizDone = true;
+        el.quizPlayView.classList.add("hidden");
+        el.quizResultView.classList.remove("hidden");
+
+        const rightCount = state.quizAnswers.filter(function (a) { return a.isRight; }).length;
+        const percent = Math.round((rightCount / QUIZ_QUESTIONS.length) * 100);
+        const score = rightCount * 20;
+
+        el.tabBadgeQuiz.textContent = state.teacherVerified ? "✓ 已完成 " + score + " 分" : "✓ 未核對練習完成";
+
+        if (state.teacherVerified) {
+          let titleText = "🌱 拒毒見習生";
+          if (percent === 100) {
+            titleText = "🛡️ 拒毒小博士";
+          } else if (percent >= 80) {
+            titleText = "⚡ 識毒防禦高手";
+          }
+
+          el.quizResultVerificationMsg.innerHTML = '<span class="status-pill verified">✅ 已完成教師核對・正式計分結果</span>';
+          el.quizOfficialScoreArea.innerHTML =
+            '<div class="score-big">' + score + ' 分</div>' +
+            '<p style="color: var(--text-secondary);">答對 ' + rightCount + ' / ' + QUIZ_QUESTIONS.length + ' 題（正確率 ' + percent + '%）</p>' +
+            '<div class="title-badge">獲得稱號：' + titleText + '</div>';
+          el.quizGoalNote.textContent = percent >= 80
+            ? "🎯 恭喜達成 80% 以上正確率教學目標！你已具備紮實的識毒防護力。"
+            : "💡 距離 80% 達標線還差一點點，建議閱讀下方解析並再試一次！";
+        } else {
+          el.quizResultVerificationMsg.innerHTML = '<span class="status-pill unverified">⚠️ 未核對練習（核對後才計分）</span>';
+          el.quizOfficialScoreArea.innerHTML =
+            '<div class="score-big" style="color: var(--warning); font-size: 26px; margin: 12px 0;">未核對練習模式</div>' +
+            '<p style="color: var(--text-main); font-weight: 700;">練習答對題數：' + rightCount + ' / ' + QUIZ_QUESTIONS.length + ' 題（正確率 ' + percent + '%）</p>' +
+            '<p style="color: #FDE68A; margin-top: 8px; font-size: 15px;">請教師點擊上方「教師課前核對清單」完成兩項法規與案例勾選，勾選後此畫面將立即解鎖正式分數與稱號！</p>' +
+            '<button type="button" id="jumpChecklistBtn" class="btn-outline-primary" style="margin-top: 12px;">📋 前往教師核對清單</button>';
+          el.quizGoalNote.textContent = "目前作答紀錄僅供課堂即時練習與觀念檢視。";
+
+          const jumpBtn = document.getElementById("jumpChecklistBtn");
+          if (jumpBtn) {
+            jumpBtn.addEventListener("click", function () {
+              state.checklistOpen = true;
+              el.checklistBody.classList.remove("collapsed");
+              el.checklistToggleBtn.setAttribute("aria-expanded", "true");
+              el.checklistChevron.textContent = "▲ 收合";
+              el.teacherChecklistPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+            });
+          }
+        }
+
+        // Review items
+        el.quizReviewList.innerHTML = "";
+        state.quizAnswers.forEach(function (item, idx) {
+          const div = document.createElement("div");
+          div.className = "summary-item";
+          div.style.borderLeft = "4px solid " + (item.isRight ? "var(--primary)" : "var(--danger)");
+          div.innerHTML =
+            '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
+              '<strong>第 ' + (idx + 1) + ' 題</strong>' +
+              '<span style="font-weight:700; color:' + (item.isRight ? "#6EE7B7" : "#FCA5A5") + ';">' +
+                (item.isRight ? "✅ 答對" : "❌ 答錯（正解：" + item.correct + "）") +
+              '</span>' +
+            '</div>' +
+            '<p style="font-size:15px; color: var(--text-secondary);">' + item.question + '</p>';
+          el.quizReviewList.appendChild(div);
+        });
+      }
+
+      function resetQuiz() {
+        state.quizIndex = 0;
+        state.quizAnswers = [];
+        state.quizAnsweredCurrent = false;
+        state.quizDone = false;
+        el.tabBadgeQuiz.textContent = "5 題迷思挑戰";
+        renderQuizQuestion();
+      }
+
+      el.btnTrue.addEventListener("click", function () { handleQuizAnswer("O"); });
+      el.btnFalse.addEventListener("click", function () { handleQuizAnswer("X"); });
+      el.quizNextBtn.addEventListener("click", function () {
+        if (state.quizIndex < QUIZ_QUESTIONS.length - 1) {
+          state.quizIndex += 1;
+          renderQuizQuestion();
+        } else {
+          renderQuizResult();
+        }
+      });
+      el.quizRetryBtn.addEventListener("click", resetQuiz);
+      el.quizToDrawBtn.addEventListener("click", function () { switchTab("draw"); });
+
+      /* ========================
+         8. 互動二：分組抽籤（座號）
+      ======================== */
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = temp;
+        }
+        return copy;
+      }
+
+      function padSeat(num) {
+        return String(num).padStart(2, "0") + "號";
+      }
+
+      el.groupMinusBtn.addEventListener("click", function () {
+        const val = parseInt(el.groupCount.value, 10) || 6;
+        if (val > 2) el.groupCount.value = val - 1;
+      });
+
+      el.groupPlusBtn.addEventListener("click", function () {
+        const val = parseInt(el.groupCount.value, 10) || 6;
+        if (val < 12) el.groupCount.value = val + 1;
+      });
+
+      function renderGroupCards() {
+        el.groupsGrid.innerHTML = "";
+        state.groups.forEach(function (members, idx) {
+          const card = document.createElement("div");
+          card.className = "group-card" + (state.stageGroupIndex === idx ? " stage-selected" : "");
+
+          const chipsHtml = members.map(function (seat) {
+            const isSpot = seat === state.spotlightSeat;
+            return '<span class="seat-chip' + (isSpot ? " spotlight" : "") + '">' + padSeat(seat) + '</span>';
+          }).join("");
+
+          card.innerHTML =
+            '<div>' +
+              '<div class="group-title">' +
+                '<span>第 ' + (idx + 1) + ' 組</span>' +
+                '<span style="font-size:14px; color:var(--text-secondary);">' + members.length + ' 人</span>' +
+              '</div>' +
+              '<div class="seat-chips" style="margin-top:8px;">' + chipsHtml + '</div>' +
+            '</div>' +
+            '<button type="button" class="btn-outline-primary assign-stage-btn" data-group-idx="' + idx + '" style="width:100%; font-size:15px;">' +
+              (state.stageGroupIndex === idx ? "✅ 已指定上台演練" : "🎤 指定此組上台演練") +
+            '</button>';
+
+          el.groupsGrid.appendChild(card);
+        });
+
+        el.groupsGrid.querySelectorAll(".assign-stage-btn").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            assignStageGroup(parseInt(btn.dataset.groupIdx, 10));
+          });
+        });
+      }
+
+      function assignStageGroup(groupIdx) {
+        state.stageGroupIndex = groupIdx;
+        const members = state.groups[groupIdx] || [];
+        const seatListText = members.map(padSeat).join("、");
+
+        el.stageAssignmentBanner.innerHTML =
+          '<div style="display:flex; flex-direction:column; gap:8px;">' +
+            '<strong>🌟 已指定「第 ' + (groupIdx + 1) + ' 組」上台演練拒毒情境！</strong>' +
+            '<span style="font-size:15px; color:var(--text-secondary);">小組成員座號：' + seatListText + '</span>' +
+            '<button type="button" id="goScenarioFromStageBtn" class="btn-primary btn-full">➡️ 帶入第 ' + (groupIdx + 1) + ' 組前往情境選擇演練</button>' +
+          '</div>';
+        el.stageAssignmentBanner.classList.remove("hidden");
+
+        document.getElementById("goScenarioFromStageBtn").addEventListener("click", function () {
+          switchTab("scenario");
+        });
+
+        renderGroupCards();
+      }
+
+      function startGroupDraw() {
+        if (state.drawing) return;
+
+        const start = parseInt(el.seatStart.value, 10);
+        const end = parseInt(el.seatEnd.value, 10);
+        const gCount = parseInt(el.groupCount.value, 10);
+
+        el.drawErrorBox.classList.add("hidden");
+
+        if (isNaN(start) || isNaN(end) || isNaN(gCount) || start < 1 || end < start) {
+          el.drawErrorBox.textContent = "請輸入正確的座號範圍（起始座號須小於或等於結束座號，且大於 0）。";
+          el.drawErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        const totalSeats = end - start + 1;
+        if (gCount < 2 || gCount > 12) {
+          el.drawErrorBox.textContent = "分組數量請設定於 2 至 12 組之間。";
+          el.drawErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        if (gCount > totalSeats) {
+          el.drawErrorBox.textContent = "總人數（" + totalSeats + " 人）不可少於分組數量（" + gCount + " 組）。";
+          el.drawErrorBox.classList.remove("hidden");
+          return;
+        }
+
+        state.drawing = true;
+        state.stageGroupIndex = null;
+        el.stageAssignmentBanner.classList.add("hidden");
+        el.drawResultsArea.classList.add("hidden");
+        el.startDrawBtn.disabled = true;
+        el.startDrawBtn.textContent = "⏳ 轉盤抽籤中...";
+
+        el.wheelStage.classList.remove("hidden");
+        el.spinnerRing.classList.remove("done");
+        el.spinnerRing.classList.add("spinning");
+
+        // Precompute shuffled seats & balanced groups
+        const seats = [];
+        for (let s = start; s <= end; s++) seats.push(s);
+        const shuffled = shuffleArray(seats);
+        const groups = Array.from({ length: gCount }, function () { return []; });
+        shuffled.forEach(function (seat, idx) {
+          groups[idx % gCount].push(seat);
+        });
+        groups.forEach(function (g) { g.sort(function (a, b) { return a - b; }); });
+
+        const spotlightSeat = shuffled[0];
+        let spotlightGroupIndex = 0;
+        groups.forEach(function (g, idx) {
+          if (g.indexOf(spotlightSeat) !== -1) spotlightGroupIndex = idx;
+        });
+
+        const durationMs = 3000;
+        const startTime = Date.now();
+
+        state.drawTimer = setInterval(function () {
+          const elapsed = Date.now() - startTime;
+          const remainingSec = Math.max(1, Math.ceil((durationMs - elapsed) / 1000));
+          const randomPreview = start + Math.floor(Math.random() * totalSeats);
+
+          el.drawnSeatNum.textContent = String(randomPreview).padStart(2, "0");
+          el.drawnSeatLabel.textContent = "滾動抽選中...";
+          el.drawStatusText.textContent = "🎲 隨機座號與分組運算中... 倒數 " + remainingSec + " 秒";
+
+          if (elapsed >= durationMs) {
+            clearInterval(state.drawTimer);
+            state.drawing = false;
+            state.groups = groups;
+            state.spotlightSeat = spotlightSeat;
+            state.spotlightGroupIndex = spotlightGroupIndex;
+
+            el.spinnerRing.classList.remove("spinning");
+            el.spinnerRing.classList.add("done");
+            el.drawnSeatNum.textContent = String(spotlightSeat).padStart(2, "0");
+            el.drawnSeatLabel.textContent = "第 " + (spotlightGroupIndex + 1) + " 組";
+            el.drawStatusText.innerHTML =
+              '🎉 抽出代表座號：<strong style="color:#6EE7B7;">' + padSeat(spotlightSeat) + '</strong> → 分配至 <strong style="color:#38BDF8;">第 ' + (spotlightGroupIndex + 1) + ' 組</strong>（共 ' + gCount + ' 組名單已生成）';
+
+            el.startDrawBtn.disabled = false;
+            el.startDrawBtn.textContent = "🎲 開始抽籤（3 秒滾動揭曉）";
+            el.tabBadgeDraw.textContent = "✓ 已分 " + gCount + " 組";
+
+            renderGroupCards();
+            el.drawResultsArea.classList.remove("hidden");
+          }
+        }, 75);
+      }
+
+      el.startDrawBtn.addEventListener("click", startGroupDraw);
+      el.redrawBtn.addEventListener("click", startGroupDraw);
+      el.randomStageBtn.addEventListener("click", function () {
+        if (!state.groups.length) return;
+        const idx = Math.floor(Math.random() * state.groups.length);
+        assignStageGroup(idx);
+      });
+
+      /* ========================
+         9. 互動三：情境選擇（拒毒五招）
+      ======================== */
+      function renderStageGroupInScenario() {
+        if (state.stageGroupIndex !== null && state.groups[state.stageGroupIndex]) {
+          const gNum = state.stageGroupIndex + 1;
+          const seatsText = state.groups[state.stageGroupIndex].map(padSeat).join("、");
+          el.scenarioStageGroupNotice.innerHTML =
+            "🎤 <strong>上台演練指定小組：第 " + gNum + " 組</strong>（座號：" + seatsText + "）— 請討論並選擇最適合的拒毒招式！";
+          el.scenarioStageGroupNotice.classList.remove("hidden");
+        } else {
+          el.scenarioStageGroupNotice.classList.add("hidden");
+        }
+      }
+
+      function renderFiveSkillsStrip() {
+        el.fiveSkillsStrip.innerHTML = "";
+        FIVE_SKILLS.forEach(function (skill) {
+          const span = document.createElement("span");
+          const used = state.practicedSkills.has(skill.name);
+          span.className = "skill-pill" + (used ? " mastered" : "");
+          span.textContent = skill.icon + " " + skill.name + (used ? " ✓" : "");
+          el.fiveSkillsStrip.appendChild(span);
+        });
+      }
+
+      function renderScenario() {
+        const sc = SCENARIOS[state.scenarioIndex];
+        el.scenarioPlayView.classList.remove("hidden");
+        el.scenarioSummaryView.classList.add("hidden");
+        el.scenarioCounterBadge.textContent = "情境 " + (state.scenarioIndex + 1) + " / " + SCENARIOS.length;
+
+        el.scenarioIcon.textContent = sc.icon;
+        el.scenarioLocation.textContent = sc.location;
+        el.scenarioTitle.textContent = sc.title;
+        el.scenarioStory.textContent = sc.story;
+
+        el.scenarioOptions.innerHTML = "";
+        const savedChoice = state.scenarioChoices[state.scenarioIndex] || null;
+
+        sc.options.forEach(function (opt) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "scenario-choice-btn" + (savedChoice && savedChoice.key === opt.key ? " selected" : "");
+          btn.innerHTML =
+            '<span class="choice-letter">' + opt.key + '</span>' +
+            '<span>' + opt.text + ' <em style="color:#6EE7B7; font-style:normal;">（' + opt.strategy + '）</em></span>';
+
+          btn.addEventListener("click", function () {
+            selectScenarioOption(opt);
+          });
+          el.scenarioOptions.appendChild(btn);
+        });
+
+        if (savedChoice) {
+          showScenarioOutcome(savedChoice);
+        } else {
+          el.scenarioOutcome.classList.add("hidden");
+        }
+
+        renderFiveSkillsStrip();
+        renderStageGroupInScenario();
+      }
+
+      function selectScenarioOption(opt) {
+        state.scenarioChoices[state.scenarioIndex] = opt;
+        state.practicedSkills.add(opt.strategy);
+        renderScenario();
+      }
+
+      function showScenarioOutcome(opt) {
+        el.outcomeStrategyBadge.textContent = "🛡️ 拒毒招式：" + opt.strategy;
+        el.outcomeSafetyText.textContent = "安全指數 " + opt.safety + "%";
+        el.outcomeStoryText.textContent = opt.storyResult;
+        el.safetyPercentLabel.textContent = opt.safety + "%";
+        el.safetyBarFill.style.width = opt.safety + "%";
+        el.outcomePros.textContent = opt.pros;
+        el.outcomeCons.textContent = opt.cons;
+
+        el.nextScenarioBtn.textContent = state.scenarioIndex === SCENARIOS.length - 1
+          ? "📊 查看拒毒風格分析總結"
+          : "➡️ 下一個情境";
+
+        el.scenarioOutcome.classList.remove("hidden");
+      }
+
+      function renderScenarioSummary() {
+        state.scenarioDone = true;
+        el.scenarioPlayView.classList.add("hidden");
+        el.scenarioSummaryView.classList.remove("hidden");
+        el.tabBadgeScenario.textContent = "✓ 已完成 3 情境";
+
+        const choices = SCENARIOS.map(function (sc, idx) {
+          return { scenario: sc, choice: state.scenarioChoices[idx] };
+        });
+
+        // Calculate strategy frequency and average safety
+        const freq = {};
+        let safetySum = 0;
+        choices.forEach(function (item) {
+          if (item.choice) {
+            freq[item.choice.strategy] = (freq[item.choice.strategy] || 0) + 1;
+            safetySum += item.choice.safety;
+          }
+        });
+
+        const avgSafety = Math.round(safetySum / SCENARIOS.length);
+        let topStrategy = "直接拒絕";
+        let topCount = 0;
+        Object.keys(freq).forEach(function (k) {
+          if (freq[k] > topCount) {
+            topCount = freq[k];
+            topStrategy = k;
+          }
+        });
+
+        const styleMap = {
+          "直接拒絕": {
+            badge: "🛡️ 堅定防禦守門員",
+            desc: "你擅長直球表態、劃清界線！面對同儕壓力時毫不猶豫守住原則，是最直接有力的拒毒風格。"
+          },
+          "遠離現場": {
+            badge: "🏃 機智脫身行動派",
+            desc: "你非常懂得保護自己，遇到高風險場合能迅速找理由撤離，絕不讓自己暴露在危險環境中！"
+          },
+          "轉移話題": {
+            badge: "💬 靈活轉場溝通師",
+            desc: "你擅長化解尷尬並把話題拉回健康活動，既能保護自己又能巧妙降溫現場壓力。"
+          },
+          "自我解嘲": {
+            badge: "😄 幽默化解高手",
+            desc: "你懂得用輕鬆幽默的方式開自己玩笑婉拒邀約，不傷和氣就能安全下莊！"
+          },
+          "反客為主": {
+            badge: "🔄 主動破局領航員",
+            desc: "你不僅能拒絕毒品，還能反過來提醒同儕與帶領大家轉向安全選擇，具備優秀的正向影響力！"
+          }
+        };
+
+        const styleInfo = styleMap[topStrategy] || styleMap["直接拒絕"];
+        el.styleTitleBadge.textContent = styleInfo.badge;
+        el.styleDescription.textContent = styleInfo.desc;
+        el.avgSafetySummary.textContent = "三個情境平均安全指數：" + avgSafety + "% ｜ 本次演練涵蓋招式：" + state.practicedSkills.size + " / 5 招";
+
+        el.scenarioSummaryList.innerHTML = "";
+        choices.forEach(function (item) {
+          const div = document.createElement("div");
+          div.className = "summary-item";
+          div.innerHTML =
+            '<div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">' +
+              '<strong>' + item.scenario.location + '：' + item.scenario.title + '</strong>' +
+              '<span style="color:#6EE7B7; font-weight:700;">' + item.choice.strategy + '（安全 ' + item.choice.safety + '%）</span>' +
+            '</div>' +
+            '<p style="font-size:15px; color:var(--text-secondary);">選擇行動：' + item.choice.text + '</p>';
+          el.scenarioSummaryList.appendChild(div);
+        });
+      }
+
+      el.tryOtherOptionBtn.addEventListener("click", function () {
+        el.scenarioOutcome.classList.add("hidden");
+        el.scenarioOptions.scrollIntoView({ behavior: "smooth", block: "center" });
+      });
+
+      el.nextScenarioBtn.addEventListener("click", function () {
+        if (state.scenarioIndex < SCENARIOS.length - 1) {
+          state.scenarioIndex += 1;
+          renderScenario();
+        } else {
+          renderScenarioSummary();
+        }
+      });
+
+      el.restartScenarioBtn.addEventListener("click", function () {
+        state.scenarioIndex = 0;
+        state.scenarioChoices = {};
+        state.scenarioDone = false;
+        state.practicedSkills.clear();
+        el.tabBadgeScenario.textContent = "拒毒五招實戰";
+        renderScenario();
+      });
+
+      el.backToHomeBtn.addEventListener("click", function () {
+        switchTab("quiz");
+      });
+
+      /* ========================
+         10. 初始化畫面
+      ======================== */
+      renderTimer();
+      updateVerificationState();
+      renderQuizQuestion();
+      renderScenario();
+    })();
+  </script>
+</body>
+</html>
